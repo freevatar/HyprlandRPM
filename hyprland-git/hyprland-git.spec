@@ -1,5 +1,5 @@
 %global upstream_version 0.57.2
-%global snapshot 23
+%global snapshot 24
 
 %global lua54_compat 0
 %global lua_min_version 5.5
@@ -10,11 +10,11 @@
 %global lua_next_version 5.5
 %endif
 
-%global hyprland_commit 3e65cda7b0ac61ce5913f27aac25aa0850145a09
+%global hyprland_commit f27119f9d896f37d84fdf325e8a361b3f68fd9a9
 %global hyprland_shortcommit %(c=%{hyprland_commit}; echo ${c:0:7})
-%global hyprland_commits 8193
-%global hyprland_commit_date Sat Nov 28 15:35:20 2026
-%global hyprland_commit_message_b64 bHVhOiBleHBvc2UgZmxvYXRpbmcgcmVzdG9yZSBib3ggYXMgYSB3aW5kb3cgbWV0aG9k
+%global hyprland_commits 8197
+%global hyprland_commit_date Sun Nov 29 14:32:15 2026
+%global hyprland_commit_message_b64 ZGVza3RvcC93aW5kb3c6IHRyaWdnZXIgdGVhcmluZyBmcm9tIHNvbGl0YXJ5IHN1YnN1cmZhY2UgY29tbWl0cw==
 
 %global udis86_commit 5336633af70f3917760a6d441ff02d93477b0c86
 %global udis86_shortcommit %(c=%{udis86_commit}; echo ${c:0:7})
