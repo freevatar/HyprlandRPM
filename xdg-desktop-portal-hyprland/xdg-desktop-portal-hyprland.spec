@@ -1,8 +1,8 @@
-%global commit 5ffc887ff3154d6b7b1ff25180ce17f05b414dff
+%global commit 2dc24a656d87d2ca3ec76bea96b8b2efe56f086b
 
 Name:           xdg-desktop-portal-hyprland
 Epoch:          1
-Version:        1.5.0^28.git%{sub %{commit} 1 7}
+Version:        1.5.0^35.git%{sub %{commit} 1 7}
 Release:        %autorelease
 Summary:        XDG Desktop Portal backend for Hyprland
 
@@ -12,12 +12,13 @@ Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
 
 BuildRequires:  cmake >= 3.19
 BuildRequires:  gcc-c++
+# The file picker uses IBackend::currentModifiers(), added after Hyprtoolkit 0.7.0.
+BuildRequires:  hyprtoolkit-devel >= 0.7.0^11.git11cc95e
 BuildRequires:  systemd-rpm-macros
 
 BuildRequires:  pkgconfig(gbm)
 BuildRequires:  pkgconfig(hyprland-protocols) >= 0.8.0
 BuildRequires:  pkgconfig(hyprlang) >= 0.2.0
-BuildRequires:  pkgconfig(hyprtoolkit) >= 0.7.0
 BuildRequires:  pkgconfig(hyprutils) >= 0.14.4
 BuildRequires:  pkgconfig(hyprwayland-scanner) >= 0.4.2
 BuildRequires:  pkgconfig(libdrm)
