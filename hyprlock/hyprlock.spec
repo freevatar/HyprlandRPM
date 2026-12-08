@@ -1,11 +1,14 @@
 Name:           hyprlock
 Version:        0.9.7
-Release:        %autorelease -b4
+Release:        %autorelease -b5
 Summary:        Hyprland's GPU-accelerated screen locking utility
 
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprlock
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+# Fix the CImage name collision with hyprgraphics 0.8.0.
+# https://github.com/hyprwm/hyprlock/commit/5a8cc099d6aad78e2e02cfec25487bb4a5524ab0
+Patch0:         hyprgraphics-namespace.patch
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
