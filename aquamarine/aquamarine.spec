@@ -2,7 +2,7 @@
 
 Name:           aquamarine
 Version:        0.16.0^21.git%{sub %{commit} 1 7}
-Release:        %autorelease
+Release:        %autorelease -b2
 Summary:        Lightweight Linux rendering backend library
 
 # Aquamarine is BSD-3-Clause; generated Wayland protocol bindings are MIT.

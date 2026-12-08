@@ -1,5 +1,5 @@
 Name:           hyprgraphics
-Version:        0.7.0
+Version:        0.8.0
 Release:        %autorelease
 Summary:        Hyprland graphics / resource utilities
 
@@ -12,6 +12,7 @@ ExcludeArch:    %{ix86}
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
+BuildRequires:  giflib-devel
 
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(egl)

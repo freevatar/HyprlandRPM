@@ -1,6 +1,6 @@
 Name:           hyprcursor
 Version:        0.1.14
-Release:        %autorelease
+Release:        %autorelease -b2
 Summary:        The hyprland cursor format, library and utilities
 
 License:        BSD-3-Clause

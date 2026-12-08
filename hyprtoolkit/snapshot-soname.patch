@@ -1,7 +1,0 @@
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -85,3 +85,3 @@
- set_target_properties(hyprtoolkit PROPERTIES VERSION ${HYPRTOOLKIT_VERSION}
--                                              SOVERSION 7)
-+                                              SOVERSION 7.copr1)
- target_link_libraries(hyprtoolkit PUBLIC OpenGL::EGL OpenGL::OpenGL

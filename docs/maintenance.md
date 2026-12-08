@@ -22,7 +22,7 @@ Run these commands from the repository root.
    Leave `HELD` packages alone until their consumers support the new version.
    Review the release changes and `git diff`: remove backports already included
    upstream, verify remaining patches, and update build requirements as needed.
-   Aquamarine, Hyprtoolkit, and xdg-desktop-portal-hyprland use pinned Git snapshots.
+   Aquamarine and xdg-desktop-portal-hyprland use pinned Git snapshots.
    To refresh a snapshot, update its full commit and the number of commits
    since its base tag in `Version`. The portal's `flake.lock` records the
    Hyprtoolkit revision it uses. When moving back to a tagged release, restore

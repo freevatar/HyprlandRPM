@@ -1,6 +1,6 @@
 Name:           hyprlock
 Version:        0.9.7
-Release:        %autorelease -b3
+Release:        %autorelease -b4
 Summary:        Hyprland's GPU-accelerated screen locking utility
 
 License:        BSD-3-Clause

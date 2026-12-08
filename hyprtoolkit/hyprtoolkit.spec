@@ -1,16 +1,11 @@
-%global commit 11cc95ec171bc1713373f20a8122c782e0e7ab5e
-
 Name:           hyprtoolkit
-Version:        0.7.0^11.git%{sub %{commit} 1 7}
+Version:        0.8.0
 Release:        %autorelease
 Summary:        A modern C++ Wayland-native GUI toolkit
 
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprtoolkit
-Source:         %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
-# This snapshot changes the IBackend and IElement vtables under SONAME 7.
-# Drop the patch when upstream assigns a new SONAME to this ABI.
-Patch0:         snapshot-soname.patch
+Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -26,7 +21,7 @@ BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(gbm)
 BuildRequires:  pkgconfig(glesv2)
-BuildRequires:  pkgconfig(hyprgraphics) >= 0.3.0
+BuildRequires:  pkgconfig(hyprgraphics) >= 0.8.0
 BuildRequires:  pkgconfig(hyprlang) >= 0.6.0
 BuildRequires:  pkgconfig(hyprutils) >= 0.14.2
 BuildRequires:  pkgconfig(iniparser)
@@ -47,7 +42,7 @@ Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       pkgconfig(aquamarine) >= 0.15.0
 Requires:       pkgconfig(cairo)
-Requires:       pkgconfig(hyprgraphics) >= 0.3.0
+Requires:       pkgconfig(hyprgraphics) >= 0.8.0
 Requires:       pkgconfig(hyprlang) >= 0.6.0
 Requires:       pkgconfig(hyprutils) >= 0.14.2
 Requires:       pkgconfig(pango)
@@ -57,7 +52,7 @@ Requires:       pkgconfig(pangocairo)
 Development files for %{name}.
 
 %prep
-%autosetup -n %{name}-%{commit} -p1
+%autosetup -p1
 
 %build
 %cmake -GNinja \
