@@ -21,7 +21,7 @@
 
 Name:           hyprland-git
 Version:        %{upstream_version}^%{snapshot}.git%{hyprland_shortcommit}
-Release:        %autorelease
+Release:        %autorelease -b2
 Summary:        Dynamic tiling Wayland compositor that doesn't sacrifice on its looks
 
 # Hyprland: BSD-3-Clause
@@ -238,7 +238,7 @@ install -Dpm0644 %{SOURCE4} \
     %{buildroot}%{bash_completions_dir}/hyprctl
 
 %check
-grep -Eq '^local terminal[[:blank:]]*=[[:blank:]]*"ghostty"' %{buildroot}%{_datadir}/hypr/hyprland.lua
+grep -Eq '^[[:blank:]]*for term in ghostty[[:blank:]]' %{buildroot}%{_datadir}/hypr/hyprland.lua
 bash -n %{SOURCE4}
 python3 %{SOURCE5} --source-tree . \
     --completion %{buildroot}%{bash_completions_dir}/hyprctl \

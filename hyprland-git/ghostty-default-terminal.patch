@@ -1,10 +1,10 @@
 --- a/example/hyprland.lua
 +++ b/example/hyprland.lua
-@@ -30,3 +30,3 @@
- -- Set programs that you use
--local terminal    = "kitty"
-+local terminal    = "ghostty"
- local fileManager = "dolphin"
+@@ -31,3 +31,3 @@
+ local terminal    = [[
+-    for term in xdg-terminal-exec kitty alacritty foot wezterm gnome-terminal xterm; do
++    for term in ghostty xdg-terminal-exec kitty alacritty foot wezterm gnome-terminal xterm; do
+         if command -v "$term" >/dev/null; then
 --- a/src/config/lua/ConfigManager.cpp
 +++ b/src/config/lua/ConfigManager.cpp
 @@ -774,3 +774,3 @@
@@ -16,6 +16,6 @@
 +++ b/src/config/lua/Emergency.hpp
 @@ -5,3 +5,3 @@
  hl.bind("SUPER + Q", hl.dsp.exec_cmd [[
--    for term in kitty alacritty foot wezterm gnome-terminal xterm; do
-+    for term in ghostty kitty alacritty foot wezterm gnome-terminal xterm; do
+-    for term in xdg-terminal-exec kitty alacritty foot wezterm gnome-terminal xterm; do
++    for term in ghostty xdg-terminal-exec kitty alacritty foot wezterm gnome-terminal xterm; do
          if command -v "$term" >/dev/null; then
