@@ -19,6 +19,8 @@
       "hyprgraphics",
       "hyprland-protocols",
       "hyprlang",
+      "hyprtoolkit",
+      "hyprtoolkit-lua",
       "hyprutils",
       "hyprwayland-scanner",
       "hyprwire"
@@ -95,6 +97,9 @@
       "hyprlang",
       "hyprutils",
       "hyprwayland-scanner"
+    ],
+    "hyprtoolkit-lua": [
+      "hyprtoolkit"
     ],
     "hyprutils": [],
     "hyprwayland-scanner": [],

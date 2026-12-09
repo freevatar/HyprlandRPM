@@ -21,7 +21,7 @@
 
 Name:           hyprland-git
 Version:        %{upstream_version}^%{snapshot}.git%{hyprland_shortcommit}
-Release:        %autorelease
+Release:        %autorelease -b2
 Summary:        Dynamic tiling Wayland compositor that doesn't sacrifice on its looks
 
 # Hyprland: BSD-3-Clause
@@ -59,6 +59,8 @@ BuildRequires:  pkgconfig(hyprcursor) >= 0.1.7
 BuildRequires:  pkgconfig(hyprgraphics) >= 0.5.1
 BuildRequires:  pkgconfig(hyprland-protocols) >= 0.8.0
 BuildRequires:  pkgconfig(hyprlang) >= 0.6.7
+BuildRequires:  pkgconfig(hyprtoolkit) >= 0.6.0
+BuildRequires:  pkgconfig(hyprtoolkit-lua) >= 0.1.0
 BuildRequires:  pkgconfig(hyprutils) >= 0.14.3
 BuildRequires:  pkgconfig(hyprwayland-scanner) >= 0.3.10
 BuildRequires:  pkgconfig(hyprwire)
@@ -120,6 +122,8 @@ Requires:       ghostty
 Requires:       hyprcursor%{?_isa} >= 0.1.7
 Requires:       hyprgraphics%{?_isa} >= 0.5.1
 Requires:       hyprlang%{?_isa} >= 0.6.7
+Requires:       hyprtoolkit%{?_isa} >= 0.6.0
+Requires:       hyprtoolkit-lua%{?_isa} >= 0.1.0
 Requires:       hyprutils%{?_isa} >= 0.14.3
 Requires:       xorg-x11-server-Xwayland%{?_isa}
 
@@ -188,8 +192,8 @@ grep -Fxq \
     CMakeLists.txt
 %endif
 
-# Export dependencies included by the installed Lua and input headers.
-sed -i '/^Requires:/s/$/, lua >= %{lua_min_version}, lua < %{lua_next_version}, libeis-1.0/' hyprland.pc.in
+# Export dependencies included by the installed toolkit, Lua and input headers.
+sed -i '/^Requires:/s/$/, hyprtoolkit >= @HYPRTOOLKIT_MINIMUM_VERSION@, lua >= %{lua_min_version}, lua < %{lua_next_version}, libeis-1.0/' hyprland.pc.in
 
 cp -p subprojects/udis86/LICENSE LICENSE-udis86
 

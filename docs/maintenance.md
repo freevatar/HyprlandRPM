@@ -166,6 +166,12 @@ Use `graph --check` to check just the saved graph.
 The planner uses your local specs and does not check upstream. Dependency
 rebuilds keep the Hyprland commit already pinned in its spec.
 
+Hyprland's `flake.lock` pins the `hyprtoolkit-lua` revision it uses. When a
+snapshot needs newer bindings, compare that revision with the upstream release
+tags and update the `hyprtoolkit-lua` spec. COPR builds the bindings after
+Hyprtoolkit and before Hyprland. The bindings RPM runs the upstream tests
+against Lua 5.4 on Fedora 44 and Lua 5.5 on Fedora 45.
+
 To refresh Hyprland snapshot metadata, start with its spec clean:
 
 ```sh
