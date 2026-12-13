@@ -1,7 +1,7 @@
-%global commit 409a243871a540c75d3c9be79a074469075f26fe
+%global commit 0ae9fd29baf4453bd0d4a7795719191a36a2ccd6
 
 Name:           aquamarine
-Version:        0.16.0^28.git%{sub %{commit} 1 7}
+Version:        0.16.0^29.git%{sub %{commit} 1 7}
 Release:        %autorelease
 Summary:        Lightweight Linux rendering backend library
 

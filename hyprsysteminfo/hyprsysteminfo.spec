@@ -1,6 +1,6 @@
 Name:           hyprsysteminfo
 Version:        0.2.0
-Release:        %autorelease -b21
+Release:        %autorelease -b22
 Summary:        System information utility for Hyprland
 
 License:        BSD-3-Clause

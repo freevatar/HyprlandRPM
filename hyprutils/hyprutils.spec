@@ -1,11 +1,13 @@
+%global commit 64ade6cd7a57d7f14dac45dd4396c72ac562e0eb
+
 Name:           hyprutils
-Version:        0.14.5
+Version:        0.14.5^23.git%{sub %{commit} 1 7}
 Release:        %autorelease
 Summary:        Hyprland utilities library used across the ecosystem
 
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprutils
-Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -28,7 +30,7 @@ The %{name}-devel package contains the headers, unversioned shared-library
 link and pkg-config metadata needed to develop software using %{name}.
 
 %prep
-%autosetup
+%autosetup -n %{name}-%{commit}
 
 # Honor distribution compiler optimization flags instead of forcing -O3.
 sed -i '/^[[:space:]]*add_compile_options(-O3)[[:space:]]*$/d' CMakeLists.txt

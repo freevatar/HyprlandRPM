@@ -1,6 +1,6 @@
 Name:           hyprsunset
 Version:        0.4.0
-Release:        %autorelease -b13
+Release:        %autorelease -b14
 Summary:        An application to enable a blue-light filter on Hyprland
 
 License:        BSD-3-Clause

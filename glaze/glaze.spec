@@ -3,8 +3,8 @@
 Name:           glaze
 # Upgrade installations of 9.1.0 to the Glaze 7 series used by Hyprland.
 Epoch:          1
-Version:        7.4.0
-Release:        %autorelease -b2
+Version:        7.9.1
+Release:        %autorelease
 Summary:        Extremely fast, in memory, JSON and interface library
 
 License:        MIT
