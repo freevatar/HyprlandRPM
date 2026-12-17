@@ -1,13 +1,16 @@
-%global commit 8bd938d70ebaebfae223f263ca8d0d3e36f26277
+%global commit 0d76f17c820ab9d2c073086db95a95483e5c8760
 
 Name:           hyprgraphics
-Version:        0.8.0^5.git%{sub %{commit} 1 7}
+Version:        0.8.0^24.git%{sub %{commit} 1 7}
 Release:        %autorelease
 Summary:        Hyprland graphics / resource utilities
 
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprgraphics
 Source:         %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
+# The pixel buffer changes alter CImage and SImageFrame layouts under SONAME 7.
+# Drop this patch when upstream assigns a new SONAME to this ABI.
+Patch0:         snapshot-soname.patch
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}

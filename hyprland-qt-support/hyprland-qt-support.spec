@@ -1,6 +1,6 @@
 Name:           hyprland-qt-support
 Version:        0.1.0
-Release:        %autorelease -b19
+Release:        %autorelease -b20
 Summary:        A Qt6 Qml style provider for hypr* apps
 
 License:        BSD-3-Clause

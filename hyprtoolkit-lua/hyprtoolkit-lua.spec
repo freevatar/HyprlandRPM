@@ -1,3 +1,6 @@
+%global commit 71f36adbbc6a7bde43b662d0db268f06ed5b14bf
+%global upstream_version 0.1.0
+
 %if 0%{?fedora} && 0%{?fedora} < 45
 %global lua_min_version 5.4
 %global lua_next_version 5.5
@@ -7,13 +10,13 @@
 %endif
 
 Name:           hyprtoolkit-lua
-Version:        0.1.0
-Release:        %autorelease -b2
+Version:        %{upstream_version}^2.git%{sub %{commit} 1 7}
+Release:        %autorelease
 Summary:        Lua bindings and script runner for Hyprtoolkit
 
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprtoolkit-lua
-Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source:         %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
 
 ExcludeArch:    %{ix86}
 
@@ -40,7 +43,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 Headers and pkg-config metadata for applications that embed the Lua bindings.
 
 %prep
-%autosetup -p1
+%autosetup -n %{name}-%{commit} -p1
 # Select the system Lua ABI in the CMake library and interpreter checks.
 sed -i 's/Lua 5\.5/Lua %{lua_min_version}/g' CMakeLists.txt %{name}.pc.in
 # Fedora provides the active ABI as lua.pc.
@@ -60,7 +63,7 @@ sed -i 's/lua5\.5$/lua >= %{lua_min_version}, lua < %{lua_next_version}/' %{name
 
 %check
 %ctest
-PKG_CONFIG_PATH=%{buildroot}%{_libdir}/pkgconfig pkg-config --exact-version=%{version} %{name}
+PKG_CONFIG_PATH=%{buildroot}%{_libdir}/pkgconfig pkg-config --exact-version=%{upstream_version} %{name}
 
 %files
 %license LICENSE

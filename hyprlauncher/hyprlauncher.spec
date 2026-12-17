@@ -1,6 +1,6 @@
 Name:           hyprlauncher
 Version:        0.1.7
-Release:        %autorelease -b12
+Release:        %autorelease -b13
 Summary:        A multipurpose and versatile launcher / picker for Hyprland
 
 License:        BSD-3-Clause

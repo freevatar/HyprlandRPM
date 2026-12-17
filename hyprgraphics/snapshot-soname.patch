@@ -1,0 +1,7 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -115,3 +115,3 @@
+ set_target_properties(hyprgraphics PROPERTIES VERSION ${HYPRGRAPHICS_VERSION}
+-                                              SOVERSION 7)
++                                              SOVERSION 7.copr1)
+ target_link_libraries(hyprgraphics PkgConfig::deps GIF::GIF)

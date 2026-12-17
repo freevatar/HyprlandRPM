@@ -1,7 +1,7 @@
-%global commit 0ae9fd29baf4453bd0d4a7795719191a36a2ccd6
+%global commit 11fad71654c3a7fb5cfaee57df1a38bd81b35676
 
 Name:           aquamarine
-Version:        0.16.0^29.git%{sub %{commit} 1 7}
+Version:        0.16.0^60.git%{sub %{commit} 1 7}
 Release:        %autorelease
 Summary:        Lightweight Linux rendering backend library
 
@@ -9,7 +9,8 @@ Summary:        Lightweight Linux rendering backend library
 License:        BSD-3-Clause AND MIT
 URL:            https://github.com/hyprwm/aquamarine
 Source:         %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
-# The snapshot changes IPointer::SMoveEvent and IOutput's vtable under SONAME 15.
+# SDRMConnector gained rawEDID and CDRMBackend::recheckOutputs gained a parameter
+# since 15.copr1, while upstream still uses SONAME 15.
 # Drop this patch when upstream assigns a new SONAME to that ABI.
 Patch0:         snapshot-soname.patch
 

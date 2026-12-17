@@ -1,7 +1,7 @@
-%global commit 64ade6cd7a57d7f14dac45dd4396c72ac562e0eb
+%global commit 06636654159ad7372683a6909103392f3c3b1d3d
 
 Name:           hyprutils
-Version:        0.14.5^23.git%{sub %{commit} 1 7}
+Version:        0.14.5^29.git%{sub %{commit} 1 7}
 Release:        %autorelease
 Summary:        Hyprland utilities library used across the ecosystem
 
@@ -33,11 +33,7 @@ link and pkg-config metadata needed to develop software using %{name}.
 %autosetup -n %{name}-%{commit}
 
 # Honor distribution compiler optimization flags instead of forcing -O3.
-sed -i '/^[[:space:]]*add_compile_options(-O3)[[:space:]]*$/d' CMakeLists.txt
-
-# Region.hpp publicly includes pixman.h and exposes pixman types.
-# Propagate Pixman's compiler flags to consumers of the hyprutils pkg-config module.
-sed -i '/^Version:/a Requires: pixman-1' hyprutils.pc.in
+sed -i '/^add_compile_options(.*-O3.*)$/d' CMakeLists.txt
 
 %build
 %cmake

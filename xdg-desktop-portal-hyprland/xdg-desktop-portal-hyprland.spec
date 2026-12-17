@@ -1,9 +1,9 @@
-%global commit 4a29b0e06e7700e61c9c30edbc7e5b143b7b7900
+%global commit fc19a220c93e46b9f25bdc49e7fc6de7a4a018a6
 
 Name:           xdg-desktop-portal-hyprland
 Epoch:          1
-Version:        1.5.0^50.git%{sub %{commit} 1 7}
-Release:        %autorelease -b3
+Version:        1.5.0^53.git%{sub %{commit} 1 7}
+Release:        %autorelease
 Summary:        XDG Desktop Portal backend for Hyprland
 
 License:        BSD-3-Clause
