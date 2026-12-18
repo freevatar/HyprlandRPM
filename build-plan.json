@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "base": "136b4aeef4444d3b8d8e1601fbc879db862f074c",
+  "base": "e56a9b1bc20d6ca1a45687b09ede36f7c0da1dd0",
   "targets": [
     "fedora-44-x86_64",
     "fedora-45-x86_64"
   ],
-  "inputs_sha256": "b2438dedd94b5a57d3a059d5edafc9786656132b39e571b87d0535eb214179ca"
+  "inputs_sha256": "43059680e087a7b774665758aabf95f04315ff2fb74c8697bcec7d64099e1bb2"
 }
