@@ -1,18 +1,11 @@
-%global commit fbdf9aece8eb87921912ec88f459ed6fb5f4c632
-
 Name:           hyprtoolkit
-Version:        0.8.0^4.git%{sub %{commit} 1 7}
+Version:        0.9.0
 Release:        %autorelease
 Summary:        A modern C++ Wayland-native GUI toolkit
 
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprtoolkit
-Source:         %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
-# IWindow::setFullscreen changes the window vtables under SONAME 8.
-# Drop this patch when upstream assigns a new SONAME to this ABI.
-Patch0:         snapshot-soname.patch
-# Hyprgraphics now also exposes SPixelBuffer through the renderer headers.
-Patch1:         qualify-screencopy-buffer.patch
+Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -59,7 +52,7 @@ Requires:       pkgconfig(pangocairo)
 Development files for %{name}.
 
 %prep
-%autosetup -n %{name}-%{commit} -p1
+%autosetup -p1
 
 %build
 %cmake -GNinja \

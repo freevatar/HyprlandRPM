@@ -1,6 +1,6 @@
 Name:           hyprpolkitagent
 Version:        0.2.0
-Release:        %autorelease -b15
+Release:        %autorelease -b16
 Summary:        A simple polkit authentication agent for Hyprland
 
 License:        BSD-3-Clause

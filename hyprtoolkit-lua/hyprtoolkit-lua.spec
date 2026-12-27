@@ -11,7 +11,7 @@
 
 Name:           hyprtoolkit-lua
 Version:        %{upstream_version}^2.git%{sub %{commit} 1 7}
-Release:        %autorelease
+Release:        %autorelease -b2
 Summary:        Lua bindings and script runner for Hyprtoolkit
 
 License:        BSD-3-Clause

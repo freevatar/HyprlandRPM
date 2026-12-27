@@ -21,7 +21,7 @@
 
 Name:           hyprland-git
 Version:        %{upstream_version}^%{snapshot}.git%{hyprland_shortcommit}
-Release:        %autorelease
+Release:        %autorelease -b2
 Summary:        Dynamic tiling Wayland compositor that doesn't sacrifice on its looks
 
 # Hyprland: BSD-3-Clause
@@ -38,7 +38,6 @@ Source2:        https://github.com/canihavesomecoffee/udis86/archive/%{udis86_co
 Source3:        macros.hyprland
 Source4:        hyprctl.bash
 Source5:        check-hyprctl-completion.py
-Patch0:         escape-version-metadata.patch
 Patch1:         lua54-hyprpm.patch
 Patch2:         ghostty-default-terminal.patch
 
@@ -158,7 +157,6 @@ building software and plugins against %{name}.
 
 %prep
 %autosetup -n Hyprland-%{hyprland_commit} -N
-%patch -P 0 -p1
 %patch -P 2 -p1
 
 # Safe mode uses the same default terminal as the example config.
@@ -202,7 +200,6 @@ cp -p %{SOURCE3} macros.hyprland
 sed -i 's|@@HYPRLAND_VERSION@@|%{version}|g' macros.hyprland
 
 %build
-# Decode after RPM expansion; the CMake patch escapes the resulting C++ string.
 export GIT_COMMIT_HASH=%{shescape:%{hyprland_commit}}
 export GIT_BRANCH=%{shescape:main}
 export GIT_COMMIT_DATE=%{shescape:%{hyprland_commit_date}}
@@ -210,14 +207,19 @@ export GIT_DIRTY=%{shescape:clean}
 export GIT_TAG=%{shescape:unknown}
 export GIT_COMMITS=%{shescape:%{hyprland_commits}}
 
+# CMake copies the title directly into a C++ string literal in version.h.
 GIT_COMMIT_MESSAGE="$(
-    printf '%%s' %{shescape:%{hyprland_commit_message_b64}} | base64 --decode
+    set -o pipefail
+    printf '%%s' %{shescape:%{hyprland_commit_message_b64}} |
+        base64 --decode | sed 's/["\\]/\\&/g'
 )"
 export GIT_COMMIT_MESSAGE
 
+# Use the snapshot metadata even when building inside a Git checkout.
 %cmake \
     -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_DISABLE_FIND_PACKAGE_Git=ON \
     -DBUILD_TESTING=OFF \
     -DNO_UWSM=ON \
     -DFETCHCONTENT_FULLY_DISCONNECTED=ON

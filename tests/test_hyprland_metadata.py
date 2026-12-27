@@ -11,16 +11,12 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "hyprland-git"
-TOOLS = ("cmake", "g++", "patch", "rpmspec")
+TOOLS = ("cmake", "g++", "rpmspec")
 
-# Preserve the upstream configure_file boundary so the shipped patch is exercised.
 CMAKE_FIXTURE = """cmake_minimum_required(VERSION 3.30)
 project(metadata NONE)
 set(GIT_COMMIT_HASH "$ENV{GIT_COMMIT_HASH}")
 set(GIT_COMMIT_MESSAGE "$ENV{GIT_COMMIT_MESSAGE}")
-if(NOT GIT_COMMIT_HASH)
-  set(GIT_COMMIT_HASH "unknown")
-endif()
 
 configure_file(
     ${CMAKE_SOURCE_DIR}/src/version.h.in
@@ -51,11 +47,6 @@ class VersionMetadataTests(unittest.TestCase):
                 '#define GIT_COMMIT_MESSAGE "@GIT_COMMIT_MESSAGE@"\n'
             )
             (directory / "package.spec").write_text(text)
-            subprocess.run(
-                ["patch", "--batch", "--fuzz=0", "-p1"],
-                input=(PACKAGE / "escape-version-metadata.patch").read_text(),
-                cwd=directory, text=True, capture_output=True, check=True,
-            )
             expanded = subprocess.run(
                 ["rpmspec", "-P", str(directory / "package.spec")],
                 text=True, capture_output=True, check=True,
