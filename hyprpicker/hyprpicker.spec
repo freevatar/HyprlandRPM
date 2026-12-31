@@ -1,6 +1,6 @@
 Name:           hyprpicker
 Version:        0.4.8
-Release:        %autorelease -b5
+Release:        %autorelease -b6
 
 Summary:        A wlroots-compatible Wayland color picker
 # LICENSE: BSD-3-Clause

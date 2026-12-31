@@ -1,6 +1,6 @@
 Name:           hyprshutdown
 Version:        0.1.2
-Release:        %autorelease -b13
+Release:        %autorelease -b14
 Summary:        A graceful shutdown and logout utility for Hyprland
 
 License:        BSD-3-Clause

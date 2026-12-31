@@ -1,7 +1,7 @@
-%global commit 06636654159ad7372683a6909103392f3c3b1d3d
+%global commit cb6e5ea7df73a64156641644539ff85a7677dd46
 
 Name:           hyprutils
-Version:        0.14.5^29.git%{sub %{commit} 1 7}
+Version:        0.14.5^32.git%{sub %{commit} 1 7}
 Release:        %autorelease
 Summary:        Hyprland utilities library used across the ecosystem
 

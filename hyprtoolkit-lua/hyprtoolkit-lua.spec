@@ -1,12 +1,12 @@
-%global commit 71f36adbbc6a7bde43b662d0db268f06ed5b14bf
+%global commit 5f9dbf00cb23d17385a509cdd257ffca47a3132c
 %global upstream_version 0.1.0
 
 %global lua_min_version 5.5
 %global lua_next_version 5.6
 
 Name:           hyprtoolkit-lua
-Version:        %{upstream_version}^2.git%{sub %{commit} 1 7}
-Release:        %autorelease -b3
+Version:        %{upstream_version}^35.git%{sub %{commit} 1 7}
+Release:        %autorelease
 Summary:        Lua bindings and script runner for Hyprtoolkit
 
 License:        BSD-3-Clause
@@ -19,7 +19,8 @@ BuildRequires:  cmake >= 4.3
 BuildRequires:  gcc-c++
 BuildRequires:  lua
 BuildRequires:  ninja-build
-BuildRequires:  pkgconfig(hyprtoolkit) >= 0.8.0
+# Textbox editing and window fullscreen bindings use the 0.9 API.
+BuildRequires:  pkgconfig(hyprtoolkit) >= 0.9.0
 BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(lua) >= %{lua_min_version}
 BuildRequires:  pkgconfig(lua) < %{lua_next_version}

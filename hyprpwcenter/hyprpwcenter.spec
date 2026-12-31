@@ -1,6 +1,6 @@
 Name:           hyprpwcenter
 Version:        0.1.2
-Release:        %autorelease -b24
+Release:        %autorelease -b25
 Summary:        A GUI Pipewire control center
 
 License:        BSD-3-Clause
