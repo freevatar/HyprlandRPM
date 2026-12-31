@@ -1,12 +1,9 @@
 %global commit 5f9dbf00cb23d17385a509cdd257ffca47a3132c
 %global upstream_version 0.1.0
 
-%global lua_min_version 5.5
-%global lua_next_version 5.6
-
 Name:           hyprtoolkit-lua
 Version:        %{upstream_version}^35.git%{sub %{commit} 1 7}
-Release:        %autorelease
+Release:        %autorelease -b2
 Summary:        Lua bindings and script runner for Hyprtoolkit
 
 License:        BSD-3-Clause
@@ -22,10 +19,10 @@ BuildRequires:  ninja-build
 # Textbox editing and window fullscreen bindings use the 0.9 API.
 BuildRequires:  pkgconfig(hyprtoolkit) >= 0.9.0
 BuildRequires:  pkgconfig(libdrm)
-BuildRequires:  pkgconfig(lua) >= %{lua_min_version}
-BuildRequires:  pkgconfig(lua) < %{lua_next_version}
+BuildRequires:  pkgconfig(lua) >= 5.5
+BuildRequires:  pkgconfig(lua) < 5.6
 
-Requires:       lua(abi) = %{lua_min_version}
+Requires:       lua(abi) = 5.5
 
 %description
 Lua bindings for building Hyprtoolkit interfaces, with a loadable Lua module,
@@ -41,15 +38,13 @@ Headers and pkg-config metadata for applications that embed the Lua bindings.
 %prep
 %autosetup -n %{name}-%{commit} -p1
 # Fedora provides the active ABI as lua.pc.
-sed -i 's/lua5\.5$/lua >= %{lua_min_version}, lua < %{lua_next_version}/' %{name}.pc.in
+sed -i 's/lua5\.5$/lua >= 5.5, lua < 5.6/' %{name}.pc.in
 
 %build
 %cmake -GNinja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_SKIP_INSTALL_RPATH=ON \
-    -DBUILD_TESTING=ON \
-    -DLUA_EXECUTABLE=%{_bindir}/lua \
-    -DHYPRTOOLKIT_LUA_INSTALL_CMOD_DIR=%{_libdir}/lua/%{lua_min_version}
+    -DBUILD_TESTING=ON
 %cmake_build
 
 %install
@@ -64,7 +59,7 @@ PKG_CONFIG_PATH=%{buildroot}%{_libdir}/pkgconfig pkg-config --exact-version=%{up
 %doc README.md
 %{_bindir}/%{name}
 %{_libdir}/lib%{name}.so.*
-%{_libdir}/lua/%{lua_min_version}/hyprtoolkit.so
+%{_libdir}/lua/5.5/hyprtoolkit.so
 
 %files devel
 %{_includedir}/%{name}/

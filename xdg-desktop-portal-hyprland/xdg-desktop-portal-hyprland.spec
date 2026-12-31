@@ -3,7 +3,7 @@
 Name:           xdg-desktop-portal-hyprland
 Epoch:          1
 Version:        1.5.0^53.git%{sub %{commit} 1 7}
-Release:        %autorelease -b3
+Release:        %autorelease -b4
 Summary:        XDG Desktop Portal backend for Hyprland
 
 License:        BSD-3-Clause

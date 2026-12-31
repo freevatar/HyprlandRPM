@@ -1,6 +1,6 @@
 Name:           hyprgraphics
 Version:        0.9.0
-Release:        %autorelease -b2
+Release:        %autorelease -b3
 Summary:        Hyprland graphics / resource utilities
 
 License:        BSD-3-Clause
@@ -19,24 +19,18 @@ BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(glesv2)
 BuildRequires:  pkgconfig(hyprutils)
 BuildRequires:  pkgconfig(libdrm)
-BuildRequires:  pkgconfig(libjpeg)
-BuildRequires:  pkgconfig(libmagic)
-BuildRequires:  pkgconfig(libpng)
-BuildRequires:  pkgconfig(libwebp)
-BuildRequires:  pkgconfig(libwebpdemux)
-BuildRequires:  pkgconfig(librsvg-2.0)
-BuildRequires:  pkgconfig(pangocairo)
-BuildRequires:  pkgconfig(pixman-1)
-
-# Optional AVIF/HEIF support
 BuildRequires:  pkgconfig(libheif)
-
-# Optional JPEG XL support
-%if 0%{?fedora} >= 43
+BuildRequires:  pkgconfig(libjpeg)
 BuildRequires:  pkgconfig(libjxl)
 BuildRequires:  pkgconfig(libjxl_cms)
 BuildRequires:  pkgconfig(libjxl_threads)
-%endif
+BuildRequires:  pkgconfig(libmagic)
+BuildRequires:  pkgconfig(libpng)
+BuildRequires:  pkgconfig(librsvg-2.0)
+BuildRequires:  pkgconfig(libwebp)
+BuildRequires:  pkgconfig(libwebpdemux)
+BuildRequires:  pkgconfig(pangocairo)
+BuildRequires:  pkgconfig(pixman-1)
 
 %description
 %{summary}.
@@ -63,9 +57,7 @@ Development files for %{name}.
 %cmake_install
 
 %check
-%ifnarch ppc64le
 %ctest
-%endif
 
 %files
 %license LICENSE

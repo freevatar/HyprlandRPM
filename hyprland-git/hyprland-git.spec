@@ -1,9 +1,6 @@
 %global upstream_version 0.57.2
 %global snapshot 57
 
-%global lua_min_version 5.5
-%global lua_next_version 5.6
-
 %global hyprland_commit 5e2143268398081cdd8f58f135f171b109afad65
 %global hyprland_shortcommit %(c=%{hyprland_commit}; echo ${c:0:7})
 %global hyprland_commits 8562
@@ -15,7 +12,7 @@
 
 Name:           hyprland-git
 Version:        %{upstream_version}^%{snapshot}.git%{hyprland_shortcommit}
-Release:        %autorelease -b3
+Release:        %autorelease -b4
 Summary:        Dynamic tiling Wayland compositor that doesn't sacrifice on its looks
 
 # Hyprland: BSD-3-Clause
@@ -70,6 +67,8 @@ BuildRequires:  pkgconfig(libcanberra)
 BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(libeis-1.0)
 BuildRequires:  pkgconfig(libinput) >= 1.29
+BuildRequires:  pkgconfig(lua) >= 5.5
+BuildRequires:  pkgconfig(lua) < 5.6
 BuildRequires:  pkgconfig(pango)
 BuildRequires:  pkgconfig(pangocairo)
 BuildRequires:  pkgconfig(pixman-1)
@@ -92,9 +91,6 @@ BuildRequires:  pkgconfig(xcb-icccm)
 BuildRequires:  pkgconfig(xcb-render)
 BuildRequires:  pkgconfig(xcb-res)
 BuildRequires:  pkgconfig(xcb-xfixes)
-
-BuildRequires:  pkgconfig(lua) >= %{lua_min_version}
-BuildRequires:  pkgconfig(lua) < %{lua_next_version}
 
 # Fedora's udis86 package is a different implementation from the modified
 # canihavesomecoffee fork bundled by Hyprland.
@@ -136,8 +132,8 @@ Summary:        Development files for %{name}
 License:        BSD-3-Clause
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       pkgconfig(xkbcommon) >= 1.11.0
-Requires:       pkgconfig(lua) >= %{lua_min_version}
-Requires:       pkgconfig(lua) < %{lua_next_version}
+Requires:       pkgconfig(lua) >= 5.5
+Requires:       pkgconfig(lua) < 5.6
 Requires:       pkgconfig(libeis-1.0)
 Provides:       hyprland-devel = %{version}-%{release}
 Provides:       hyprland-devel%{?_isa} = %{version}-%{release}
@@ -169,7 +165,7 @@ grep -Fxq 'set(udis_dep_FOUND FALSE)' CMakeLists.txt
 grep -Fxq '  set(udis_nopc "udis_nopc-NOTFOUND")' CMakeLists.txt
 
 # Export dependencies included by the installed toolkit, Lua and input headers.
-sed -i '/^Requires:/s/$/, hyprtoolkit >= @HYPRTOOLKIT_MINIMUM_VERSION@, lua >= %{lua_min_version}, lua < %{lua_next_version}, libeis-1.0/' hyprland.pc.in
+sed -i '/^Requires:/s/$/, hyprtoolkit >= @HYPRTOOLKIT_MINIMUM_VERSION@, lua >= 5.5, lua < 5.6, libeis-1.0/' hyprland.pc.in
 
 cp -p subprojects/udis86/LICENSE LICENSE-udis86
 

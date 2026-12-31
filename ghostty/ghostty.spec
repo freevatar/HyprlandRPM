@@ -4,13 +4,13 @@
 
 Name:           ghostty
 Version:        1.4.0
-Release:        %autorelease -b4
+Release:        %autorelease -b5
 Summary:        GPU-accelerated terminal emulator for Wayland and X11
 
 License:        MIT AND OFL-1.1 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND MPL-2.0 AND Unicode-3.0
 URL:            https://github.com/ghostty-org/ghostty
 Source0:        https://release.files.ghostty.org/%{version}/%{name}-%{version}.tar.gz
-# Fedora 45 ships Zig 0.16. Ghostty 1.4 requires 0.17 to compile.
+# Ghostty 1.4 requires the Zig 0.17 series.
 Source1:        https://ziglang.org/download/%{zig_version}/%{zig_toolchain}.tar.xz
 Source2:        sources.sha256
 Source3:        prepare-zig-sources.py
