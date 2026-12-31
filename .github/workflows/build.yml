@@ -23,14 +23,10 @@ permissions:
 
 jobs:
   check:
-    name: Validate Fedora ${{ matrix.fedora }}
+    name: Validate Fedora 45
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        fedora: [44, 45]
     container:
-      image: registry.fedoraproject.org/fedora-minimal:${{ matrix.fedora }}
+      image: registry.fedoraproject.org/fedora-minimal:45
     defaults:
       run:
         shell: bash
@@ -42,7 +38,7 @@ jobs:
             git-core rpm-build rpmdevtools python3 python3-rpm \
             redhat-rpm-config cmake-rpm-macros meson \
             python-rpm-macros python3-rpm-macros systemd-rpm-macros \
-            cmake gcc-c++ patch pkgconf-pkg-config
+            cmake gcc-c++
 
       - uses: actions/checkout@v4
         with:
@@ -67,7 +63,7 @@ jobs:
       group: hyprland-rpm-builds
       cancel-in-progress: false
     container:
-      image: registry.fedoraproject.org/fedora-minimal:44
+      image: registry.fedoraproject.org/fedora-minimal:45
     defaults:
       run:
         shell: bash

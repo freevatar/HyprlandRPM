@@ -10,7 +10,7 @@ This repo has since changed a lot:
 
 ## Description
 
-This repo packages `hyprland-git` snapshots and companion packages for `Fedora 45`.
+This repo packages `hyprland-git` snapshots and companion packages for Fedora 45 on x86_64.
 
 ## Install
 

@@ -13,7 +13,7 @@ import spec_versions
 from spec_versions import VersionEditError, apply_version_edits, prepare_version_edit
 
 
-TARGET = "fedora-44-x86_64"
+TARGET = "fedora-45-x86_64"
 
 
 @unittest.skipUnless(shutil.which("rpmspec"), "requires RPM")
@@ -92,7 +92,7 @@ class SpecVersionTests(unittest.TestCase):
                     self.prepare(path)
 
     def test_other_conditionals_do_not_prevent_update(self):
-        path = self.spec(prefix="%if 0%{?fedora} == 44\n%global testing 1\n%else\n%global testing 0\n%endif\n")
+        path = self.spec(prefix="%if 0%{?fedora} == 45\n%global testing 1\n%else\n%global testing 0\n%endif\n")
         self.assertIn(b"Version: 2.0\n", self.prepare(path).updated)
 
     def test_refuses_duplicate_or_missing_directives(self):

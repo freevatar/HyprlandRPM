@@ -19,7 +19,7 @@ jobs:
     permissions:
       contents: write
     container:
-      image: registry.fedoraproject.org/fedora-minimal:44
+      image: registry.fedoraproject.org/fedora-minimal:45
     defaults:
       run:
         shell: bash

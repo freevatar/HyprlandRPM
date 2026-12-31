@@ -1,14 +1,8 @@
 %global upstream_version 0.57.2
 %global snapshot 57
 
-%global lua54_compat 0
 %global lua_min_version 5.5
 %global lua_next_version 5.6
-%if 0%{?fedora} && 0%{?fedora} < 45
-%global lua54_compat 1
-%global lua_min_version 5.4
-%global lua_next_version 5.5
-%endif
 
 %global hyprland_commit 5e2143268398081cdd8f58f135f171b109afad65
 %global hyprland_shortcommit %(c=%{hyprland_commit}; echo ${c:0:7})
@@ -21,7 +15,7 @@
 
 Name:           hyprland-git
 Version:        %{upstream_version}^%{snapshot}.git%{hyprland_shortcommit}
-Release:        %autorelease
+Release:        %autorelease -b2
 Summary:        Dynamic tiling Wayland compositor that doesn't sacrifice on its looks
 
 # Hyprland: BSD-3-Clause
@@ -38,8 +32,7 @@ Source2:        https://github.com/canihavesomecoffee/udis86/archive/%{udis86_co
 Source3:        macros.hyprland
 Source4:        hyprctl.bash
 Source5:        check-hyprctl-completion.py
-Patch1:         lua54-hyprpm.patch
-Patch2:         ghostty-default-terminal.patch
+Patch0:         ghostty-default-terminal.patch
 
 # Build tools
 BuildRequires:  cmake >= 3.30
@@ -100,7 +93,6 @@ BuildRequires:  pkgconfig(xcb-render)
 BuildRequires:  pkgconfig(xcb-res)
 BuildRequires:  pkgconfig(xcb-xfixes)
 
-# Fedora 44 and older provide Lua 5.4. Fedora 45 and newer provide Lua 5.5
 BuildRequires:  pkgconfig(lua) >= %{lua_min_version}
 BuildRequires:  pkgconfig(lua) < %{lua_next_version}
 
@@ -156,8 +148,7 @@ Headers, generated protocol files, pkg-config metadata, and RPM macros for
 building software and plugins against %{name}.
 
 %prep
-%autosetup -n Hyprland-%{hyprland_commit} -N
-%patch -P 2 -p1
+%autosetup -n Hyprland-%{hyprland_commit} -p1
 
 # Safe mode uses the same default terminal as the example config.
 sed -i '/TXT_KEY_SAFE_MODE_DESCRIPTION,/,/);/s/\<[Kk]itty\>/Ghostty/g' src/i18n/Engine.cpp
@@ -176,19 +167,6 @@ sed -Ei \
 
 grep -Fxq 'set(udis_dep_FOUND FALSE)' CMakeLists.txt
 grep -Fxq '  set(udis_nopc "udis_nopc-NOTFOUND")' CMakeLists.txt
-
-# Temporary compatibility for Fedora releases that still provide Lua 5.4
-# Drop this branch once all supported Fedora releases provide Lua 5.5
-%if %{lua54_compat}
-%patch -P 1 -p1
-sed -Ei \
-    's|^pkg_search_module\(LUA .*$|pkg_search_module(LUA REQUIRED IMPORTED_TARGET GLOBAL lua)|' \
-    CMakeLists.txt
-
-grep -Fxq \
-    'pkg_search_module(LUA REQUIRED IMPORTED_TARGET GLOBAL lua)' \
-    CMakeLists.txt
-%endif
 
 # Export dependencies included by the installed toolkit, Lua and input headers.
 sed -i '/^Requires:/s/$/, hyprtoolkit >= @HYPRTOOLKIT_MINIMUM_VERSION@, lua >= %{lua_min_version}, lua < %{lua_next_version}, libeis-1.0/' hyprland.pc.in

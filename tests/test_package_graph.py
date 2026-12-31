@@ -12,8 +12,8 @@ from package_graph import (GRAPH_FILE, GraphError, build_graph, check_graph,
                            graph_document, load_graph, write_graph)
 
 
-TARGET = "fedora-44-x86_64"
-SECOND_TARGET = "fedora-45-x86_64"
+TARGET = "fedora-45-x86_64"
+SECOND_TARGET = "fedora-46-x86_64"
 
 
 @unittest.skipUnless(shutil.which("rpmspec"), "requires RPM tools")
@@ -92,8 +92,8 @@ class StoredGraphTests(unittest.TestCase):
         second = load_graph(self.root, SECOND_TARGET)
         self.assertEqual(first.dependencies, second.dependencies)
         self.assertEqual(first.dependencies["app"], {"library"})
-        self.assertEqual(first.packages["library"].version, "44.1")
-        self.assertEqual(second.packages["library"].version, "45.1")
+        self.assertEqual(first.packages["library"].version, "45.1")
+        self.assertEqual(second.packages["library"].version, "46.1")
         self.assertEqual((self.root / GRAPH_FILE).read_bytes(), saved)
         check_graph(self.root, [TARGET, SECOND_TARGET])
 
@@ -103,7 +103,7 @@ class StoredGraphTests(unittest.TestCase):
         self.spec("app", requires=("pkgconfig(oldlib)",))
         self.save((TARGET, SECOND_TARGET))
         saved = (self.root / GRAPH_FILE).read_bytes()
-        self.spec("app", extra=("%if 0%{?fedora} < 45\nBuildRequires: pkgconfig(oldlib)\n"
+        self.spec("app", extra=("%if 0%{?fedora} < 46\nBuildRequires: pkgconfig(oldlib)\n"
                                 "%else\nBuildRequires: pkgconfig(newlib)\n%endif\n"))
         self.assertEqual(build_graph(self.root, TARGET).dependencies["app"], {"oldlib"})
         self.assertEqual(build_graph(self.root, SECOND_TARGET).dependencies["app"], {"newlib"})

@@ -101,9 +101,9 @@ expired results are not used when GitHub is unavailable.
 
 The checker uses RPM to expand macros and compares upstream versions without
 RPM release numbers. It reads the same package inventory as the build tools,
-excluding ignored build output. It defaults to this repository and Fedora 44;
-use `DIR` and `--target <chroot>` to override them, or `--debug` for diagnostics.
-Use `--target fedora-45-x86_64` to check Fedora 45's dependency constraints.
+excluding ignored build output. It defaults to this repository and
+`fedora-45-x86_64`. Use `DIR` and `--target <chroot>` to override them, or
+`--debug` for diagnostics.
 Specs are only edited with `--bump`. Exit code `0` means every eligible check
 succeeded, even if updates were found or held; `1` means a failed or incomplete
 scan or a version bump that could not be applied.
@@ -142,9 +142,9 @@ tracked as packages change.
 
 `plan` and `apply` compare your working tree with `HEAD`. Use `--base <commit>` if
 you have already committed the version changes. `check` validates the graph and
-recorded plan. The default targets are Fedora 44 and Fedora 45 x86_64; repeat
-`--target <chroot>` to explicitly choose a different set of Fedora targets.
-Explicit targets replace the defaults, so include every target you intend to build.
+recorded plan. The planner and scheduled updater target `fedora-45-x86_64` only.
+To test other Fedora targets locally, repeat `--target <chroot>` for each one.
+Explicit targets replace the default.
 
 Dependencies are stored once in `package-graph.json`. View the saved build order with:
 
@@ -170,8 +170,8 @@ rebuilds keep the Hyprland commit already pinned in its spec.
 Hyprland's `flake.lock` pins the `hyprtoolkit-lua` revision it uses. When a
 snapshot needs newer bindings, compare that revision with the upstream release
 tags and update the `hyprtoolkit-lua` spec. COPR builds the bindings after
-Hyprtoolkit and before Hyprland. The bindings RPM runs the upstream tests
-against Lua 5.4 on Fedora 44 and Lua 5.5 on Fedora 45.
+Hyprtoolkit and before Hyprland. Both packages use Lua 5.5. The bindings RPM
+runs the upstream tests against the system Lua interpreter.
 
 To refresh Hyprland snapshot metadata, start with its spec clean:
 
@@ -202,8 +202,8 @@ python3 scripts/rebuild.py build --owner giperborey --project Hyprland
 Run this from a clean checkout after pushing your prepared changes. Builds check
 the committed plan, then use that exact commit and the COPR project's enabled
 targets. Rerun the command, or start the **Build RPMs** workflow manually, to
-resume after a failure. **Build RPMs** runs the full validation suite once on
-Fedora 44 and once on Fedora 45, then submits COPR builds only if both pass.
+resume after a failure. **Build RPMs** runs the full validation suite on
+Fedora 45 and submits COPR builds only after validation passes.
 Scheduled updates call this same workflow. COPR build jobs run one at a time.
 
 A failed build blocks its dependents. Other packages continue, and the workflow
@@ -212,23 +212,13 @@ fails when they finish. Reruns reuse successful builds and retry failed ones.
 For coordinated library updates, enable manual repository publication in COPR
 and publish after all affected packages succeed.
 
-### Fedora 45 rollout
+### COPR targets
 
-Keep Fedora 44 enabled while Fedora 45 is being tested. The default planner and
-scheduled updater prepare both `fedora-44-x86_64` and `fedora-45-x86_64`.
-Before enabling a new target in COPR, run `python3 scripts/rebuild.py apply`,
-validate, and commit and push the resulting `build-plan.json`. Enabling a target
-that is absent from the committed plan causes builds to stop before submission.
-
-After the plan is published, enable `fedora-45-x86_64` in the COPR project and
-start the **Build RPMs** workflow. It builds every missing package for the new
-target in dependency order and reuses successful builds for existing targets.
-Adding a target alone does not require package release bumps.
-
-Test installation and an upgrade from Fedora 44 with `hyprland-git`, `hyprpm`
-plugin builds, screen sharing, XWayland, and lock/suspend/resume before retiring
-Fedora 44. The Hyprland snapshot spec keeps its Lua 5.4 compatibility on Fedora
-44 and uses Lua 5.5 on Fedora 45.
+Keep only `fedora-45-x86_64` enabled in the COPR project. Builds stop before
+submission if an enabled target is missing from the committed plan. Disable a
+retired target in COPR before publishing the smaller plan. When adding a target,
+publish the updated plan first, then enable the target and start **Build RPMs**.
+Changing targets alone does not require package release bumps.
 
 ## Checks
 
@@ -248,16 +238,16 @@ To run only the tests, use `python3 -B -m unittest discover -s tests -v`.
 
 Tests use temporary Git repositories and simulated COPR responses. They do not
 submit builds. The full suite needs Fedora RPM tools and macros, Git, CMake 3.30
-or newer, a C++ compiler, `patch`, and `pkg-config`.
+or newer, and a C++ compiler.
 
-**Build RPMs** validates pull requests and pushes to `master`. Pull requests run
-checks only; `master` builds after both Fedora validation jobs pass. Manual runs
-on other branches also run checks only. Markdown-only changes skip automatic CI.
+**Build RPMs** validates pull requests and pushes to `master`. Pull requests and
+manual runs on other branches run checks only. Markdown-only changes skip
+automatic CI.
 
 The checks cover tests, the dependency graph, release bumps, RPM specs, and shell
-syntax. The shared check script expands specs for both targets even when run
-locally on only one Fedora release. Planning runs on Fedora 44; package
-compilation runs in COPR using the project's enabled targets.
+syntax. The shared check script expands specs for `fedora-45-x86_64` even when
+run on another Fedora release. CI plans builds on Fedora 45 and COPR compiles
+the packages.
 
 The `hyprland-git` RPM also checks Bash completion against its unpacked source
 and newly built `hyprctl`, since upstream help contains stale and missing entries.

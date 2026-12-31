@@ -1,4 +1,4 @@
-"""The shared CI gate rejects failed checks and validates both Fedora targets."""
+"""The shared CI gate rejects failed checks and validates the supported target."""
 
 import os
 from pathlib import Path
@@ -64,12 +64,11 @@ exit "$RPMSPEC_EXIT"
     def test_valid_expanded_spec_passes(self):
         result = self.run_check()
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), ["Validated sample/sample.spec (fedora-45-x86_64)"])
 
-    def test_invalid_shell_on_either_target_rejects_the_gate(self):
-        for fedora in ("44", "45"):
-            with self.subTest(fedora=fedora):
-                result = self.run_check(INVALID_SHELL_TARGET=fedora)
-                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+    def test_invalid_shell_on_fedora45_rejects_the_gate(self):
+        result = self.run_check(INVALID_SHELL_TARGET="45")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == "__main__":

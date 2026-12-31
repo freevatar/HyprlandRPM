@@ -16,7 +16,7 @@ from package_graph import DEFAULT_TARGETS, GRAPH_FILE, GraphError, build_graph, 
 from rebuild import PlanError, plan, validate_preparation
 
 
-TARGET = "fedora-44-x86_64"
+TARGET = "fedora-45-x86_64"
 
 
 @unittest.skipUnless(shutil.which("rpmspec") and shutil.which("git"), "requires RPM and Git")
@@ -236,12 +236,12 @@ class PlannerTests(unittest.TestCase):
     def test_conditional_release_is_rejected_without_partial_bump(self):
         library = self.spec("library")
         library.write_text(library.read_text().replace(
-            "Release: %autorelease", "%if 0%{?fedora} < 45\nRelease: %autorelease\n%else\nRelease: %autorelease -b3\n%endif"))
+            "Release: %autorelease", "%if 0%{?fedora} < 46\nRelease: %autorelease\n%else\nRelease: %autorelease -b3\n%endif"))
         self.commit()
         library.write_text(library.read_text().replace("Summary: Test", "Summary: Updated"))
         original = library.read_bytes()
         with self.assertRaisesRegex(PlanError, "one unconditional Release"):
-            plan(self.root)
+            plan(self.root, targets=(TARGET, "fedora-46-x86_64"))
         self.assertEqual(library.read_bytes(), original)
 
     def test_preparation_detects_changes_after_apply_and_survives_fresh_checkout(self):
@@ -259,38 +259,38 @@ class PlannerTests(unittest.TestCase):
         with self.assertRaisesRegex(PlanError, "changed since apply"):
             validate_preparation(self.root)
 
-    def test_default_plan_adds_fedora45_without_bumping_releases(self):
+    def test_default_plan_drops_extra_target_without_bumping_releases(self):
         library = self.spec("library")
         app = self.spec("app", requires=("pkgconfig(library)",))
         self.commit()
-        self.prepare().apply()
+        previous_targets = ("fedora-45-aarch64", TARGET)
+        plan(self.root, targets=previous_targets).apply()
         self.commit()
         original_specs = {path: path.read_bytes() for path in (library, app)}
         manifest = self.root / "build-plan.json"
         original_record = json.loads(manifest.read_text())
-        targets = (TARGET, "fedora-45-x86_64")
-        graphs = [build_graph(self.root, target) for target in targets]
-        with self.assertRaisesRegex(PlanError, "enabled build targets were not prepared"):
-            validate_preparation(self.root, graphs)
+        self.assertEqual(original_record["targets"], list(previous_targets))
 
         result = plan(self.root)
-        self.assertEqual(tuple(graph.target for graph in result.graphs), targets)
+        self.assertEqual([graph.target for graph in result.graphs], [TARGET])
         self.assertFalse(result.affected)
         self.assertFalse(result.updates)
         result.apply()
         record = json.loads(manifest.read_text())
-        self.assertEqual(record["targets"], list(targets))
+        self.assertEqual(record["targets"], [TARGET])
         self.assertNotEqual(record["inputs_sha256"], original_record["inputs_sha256"])
         self.assertEqual({path: path.read_bytes() for path in original_specs}, original_specs)
-        validate_preparation(self.root, graphs)
+        validate_preparation(self.root, result.graphs)
+        with self.assertRaisesRegex(PlanError, "enabled build targets were not prepared"):
+            validate_preparation(self.root, [build_graph(self.root, target) for target in previous_targets])
 
-        # The next scheduled update must keep both targets in the plan.
+        # A scheduled update must not restore the removed target.
         self.commit()
         self.bump_version(library)
         plan(self.root).apply()
-        self.assertEqual(json.loads(manifest.read_text())["targets"], list(targets))
+        self.assertEqual(json.loads(manifest.read_text())["targets"], [TARGET])
         self.assertIn("Release: %autorelease -b2", app.read_text())
-        validate_preparation(self.root, [build_graph(self.root, target) for target in targets])
+        validate_preparation(self.root, [build_graph(self.root, TARGET)])
 
     def test_new_batch_bumps_consumers_again_after_previous_batch_is_committed(self):
         library = self.spec("library")

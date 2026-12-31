@@ -80,10 +80,10 @@ class CheckerTests(unittest.TestCase):
             "source-directory", name="%{project}", version="%{upstream}",
             url="https://github.com/example/%{project}",
             prefix=("%global project actual-package\n"
-                    "%if 0%{?fedora} >= 45\n%global upstream 10.0\n"
+                    "%if 0%{?fedora} >= 46\n%global upstream 10.0\n"
                     "%else\n%global upstream 9.0\n%endif\n"),
         )
-        for arguments, version in (((), "9.0"), (("--target", "fedora-45-x86_64"), "10.0")):
+        for arguments, version in (((), "9.0"), (("--target", "fedora-46-x86_64"), "10.0")):
             with self.subTest(arguments=arguments):
                 code, output, _, request = self.run_checker(
                     "--refresh", *arguments, response=self.upstream(version, repo="actual-package")
@@ -116,7 +116,7 @@ class CheckerTests(unittest.TestCase):
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)
         (self.root / ".gitignore").write_text("results_*/\n")
         self.spec()
-        self.spec("results_fedora44", name="package", version="0.1")
+        self.spec("results_fedora45", name="package", version="0.1")
         code, output, _, request = self.run_checker()
         self.assertEqual(code, 0)
         self.assertEqual(request.call_count, 1)
@@ -225,7 +225,7 @@ class CheckerTests(unittest.TestCase):
     def test_constraints_follow_active_target_conditionals(self):
         consumer = self.constrained_glaze(requirements="glaze-static >= 7")
         consumer.write_text(consumer.read_text().replace(
-            "\n%description", "\n%if 0%{?fedora} >= 45\nBuildRequires: glaze-static < 8\n%endif\n%description"
+            "\n%description", "\n%if 0%{?fedora} >= 46\nBuildRequires: glaze-static < 8\n%endif\n%description"
         ))
         code, output, _, _ = self.run_checker(response=self.upstream("8.4.0", repo="glaze"))
         self.assertEqual(code, 0)
@@ -233,7 +233,7 @@ class CheckerTests(unittest.TestCase):
         self.assert_summary(output, held=0, update=1)
 
         code, output, _, _ = self.run_checker(
-            "--target", "fedora-45-x86_64", response=self.upstream("8.4.0", repo="glaze")
+            "--target", "fedora-46-x86_64", response=self.upstream("8.4.0", repo="glaze")
         )
         self.assertEqual(code, 0)
         self.assertIn("HELD", self.package_row(output, "glaze"))

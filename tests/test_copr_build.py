@@ -24,7 +24,7 @@ runner = importlib.util.module_from_spec(MODULE_SPEC)
 sys.modules[MODULE_SPEC.name] = runner
 MODULE_SPEC.loader.exec_module(runner)
 
-TARGET = "fedora-44-x86_64"
+TARGET = "fedora-45-x86_64"
 SECOND_TARGET = "fedora-45-aarch64"
 REPOSITORY = "https://github.com/example/packages.git"
 
