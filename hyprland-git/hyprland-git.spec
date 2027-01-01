@@ -1,11 +1,11 @@
 %global upstream_version 0.57.2
-%global snapshot 58
+%global snapshot 59
 
-%global hyprland_commit 8aa1702ba513ba61703ebd160be533fc2e88b3e7
+%global hyprland_commit 87679d0f2626d85a2eb361585aeaa43e21bc3e8f
 %global hyprland_shortcommit %(c=%{hyprland_commit}; echo ${c:0:7})
-%global hyprland_commits 8567
-%global hyprland_commit_date Fri Jan 01 13:41:44 2027
-%global hyprland_commit_message_b64 Y206IGRyb3Agc3VwcG9ydCBmb3IgdGhlIHYxIHNyZ2IgdHJhbnNmZXIgZnVuY3Rpb24=
+%global hyprland_commits 8569
+%global hyprland_commit_date Fri Jan 01 16:13:02 2027
+%global hyprland_commit_message_b64 cHJvdG9jb2xzL3NlYXQ6IGRvbid0IHNlbmQgaW52YWxpZCBrZXltYXAgZmRzIHRvIGNsaWVudHM=
 
 %global udis86_commit 5336633af70f3917760a6d441ff02d93477b0c86
 %global udis86_shortcommit %(c=%{udis86_commit}; echo ${c:0:7})

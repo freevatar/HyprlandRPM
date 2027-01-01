@@ -1,6 +1,6 @@
 Name:           hyprland-guiutils
 Version:        0.2.2
-Release:        %autorelease -b21
+Release:        %autorelease -b22
 Summary:        Hyprland Qt/qml utility apps
 
 License:        BSD-3-Clause

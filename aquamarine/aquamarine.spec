@@ -1,7 +1,7 @@
-%global commit 590a73b01c70973ca057046fc78aa47602858e89
+%global commit 086d26c9cfeaefc29f3283e197adc5c4b322fa08
 
 Name:           aquamarine
-Version:        0.16.0^64.git%{sub %{commit} 1 7}
+Version:        0.16.0^69.git%{sub %{commit} 1 7}
 Release:        %autorelease
 Summary:        Lightweight Linux rendering backend library
 
@@ -9,8 +9,8 @@ Summary:        Lightweight Linux rendering backend library
 License:        BSD-3-Clause AND MIT
 URL:            https://github.com/hyprwm/aquamarine
 Source:         %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
-# SDRMCRTC::atomic gained degammaLut since 15.copr2, changing the public
-# struct layout while upstream still uses SONAME 15.
+# CDRMBackend gained m_hasRenderNode since 15.copr3, changing its size
+# and member offsets while upstream still uses SONAME 15.
 # Drop this patch when upstream assigns a new SONAME to that ABI.
 Patch0:         snapshot-soname.patch
 
