@@ -1,18 +1,18 @@
 %global upstream_version 0.57.2
-%global snapshot 57
+%global snapshot 58
 
-%global hyprland_commit 5e2143268398081cdd8f58f135f171b109afad65
+%global hyprland_commit 8aa1702ba513ba61703ebd160be533fc2e88b3e7
 %global hyprland_shortcommit %(c=%{hyprland_commit}; echo ${c:0:7})
-%global hyprland_commits 8562
-%global hyprland_commit_date Tue Dec 29 19:10:31 2026
-%global hyprland_commit_message_b64 Y29uZmlnL2lucHV0OiBhZGQgdGFwX2FuZF9kcmFnX21heF9maW5nZXJz
+%global hyprland_commits 8567
+%global hyprland_commit_date Fri Jan 01 13:41:44 2027
+%global hyprland_commit_message_b64 Y206IGRyb3Agc3VwcG9ydCBmb3IgdGhlIHYxIHNyZ2IgdHJhbnNmZXIgZnVuY3Rpb24=
 
 %global udis86_commit 5336633af70f3917760a6d441ff02d93477b0c86
 %global udis86_shortcommit %(c=%{udis86_commit}; echo ${c:0:7})
 
 Name:           hyprland-git
 Version:        %{upstream_version}^%{snapshot}.git%{hyprland_shortcommit}
-Release:        %autorelease -b4
+Release:        %autorelease
 Summary:        Dynamic tiling Wayland compositor that doesn't sacrifice on its looks
 
 # Hyprland: BSD-3-Clause
